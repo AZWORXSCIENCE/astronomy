@@ -1,0 +1,135 @@
+{
+  "concept_id": "astronomy.stellar.stars-evolution",
+  "version": "0.1.0",
+  "tolerance_policy": {
+    "default_rel_tol": 1e-12,
+    "default_abs_tol": 1e-12,
+    "justification": "Closed-form float64 formulas agree with 50-digit mpmath to <= 2.1e-16 relative error."
+  },
+  "special_float_tokens": {
+    "NaN": "float('nan')"
+  },
+  "execution_status": {
+    "sandbox_verified": true,
+    "sandbox_environment": "Python 3.11.8 vs. 50-digit mpmath (2026-12-17)",
+    "sandbox_passed": 12,
+    "sandbox_failed": 0,
+    "verification_note": "Initial run caught SE-03 truncated input (rel_err 8.31e-11); updated to exact SE-01 float64 value 3.827990903277097e26 W and verified 0.000e+00 rel_err.",
+    "repository_ci_executed": false
+  },
+  "test_cases": [
+    {
+      "id": "SE-01",
+      "category": "normal_nominal",
+      "function": "stefan_boltzmann_luminosity_w",
+      "inputs": {"radius_m": 6.957e8, "effective_temperature_k": 5772.0},
+      "expected": 3.827990903277097e26,
+      "rel_tol": 1e-12,
+      "abs_tol": 1e14,
+      "notes": "IAU 2015 nominal solar radius and effective temperature check."
+    },
+    {
+      "id": "SE-02",
+      "category": "normal_observed",
+      "function": "stefan_boltzmann_luminosity_w",
+      "inputs": {"radius_m": 1190342700.0, "effective_temperature_k": 9940.0},
+      "expected": 9.856237594416846e27,
+      "rel_tol": 1e-12,
+      "abs_tol": 1e15,
+      "notes": "Sirius A bolometric luminosity (~25.75 L_sun)."
+    },
+    {
+      "id": "SE-03",
+      "category": "inverse_check",
+      "function": "stellar_radius_from_l_t_m",
+      "inputs": {"luminosity_w": 3.827990903277097e26, "effective_temperature_k": 5772.0},
+      "expected": 695700000.0,
+      "rel_tol": 1e-12,
+      "abs_tol": 1e-3,
+      "notes": "Round-trip inversion of SE-01 recovers exact R_sun^N = 6.957e8 m."
+    },
+    {
+      "id": "SE-04",
+      "category": "normal_nominal",
+      "function": "wien_peak_wavelength_m",
+      "inputs": {"temperature_k": 5772.0},
+      "expected": 5.020394932753245e-07,
+      "rel_tol": 1e-12,
+      "abs_tol": 1e-18,
+      "notes": "Solar blackbody peak wavelength (~502.04 nm)."
+    },
+    {
+      "id": "SE-05",
+      "category": "normal_observed",
+      "function": "wien_peak_wavelength_m",
+      "inputs": {"temperature_k": 2.72548},
+      "expected": 0.0010632152704056434,
+      "rel_tol": 1e-12,
+      "abs_tol": 1e-15,
+      "notes": "CMB blackbody peak wavelength (1.063 mm microwave, consistent with 2.7255 +/- 0.0006 K)."
+    },
+    {
+      "id": "SE-06",
+      "category": "normal_nominal",
+      "function": "mass_energy_conversion_rate_kg_s",
+      "inputs": {"luminosity_w": 3.828e26},
+      "expected": 4259224414.5732512,
+      "rel_tol": 1e-12,
+      "abs_tol": 1e-3,
+      "notes": "Solar radiative mass-energy rate (~4.26e9 kg s^-1)."
+    },
+    {
+      "id": "SE-07",
+      "category": "normal_nominal",
+      "function": "schwarzschild_radius_m",
+      "inputs": {"mass_kg": 1.988409870698051e30},
+      "expected": 2953.2500761002493,
+      "rel_tol": 1e-12,
+      "abs_tol": 1e-9,
+      "notes": "Solar-mass Schwarzschild radius (~2.953 km)."
+    },
+    {
+      "id": "SE-08",
+      "category": "empirical_scaling_synthetic",
+      "function": "empirical_main_sequence_lifetime_gyr",
+      "inputs": {"mass_solar": 10.0, "alpha": 3.5, "solar_ms_lifetime_gyr": 10.0},
+      "expected": 0.03162277660168379,
+      "rel_tol": 1e-12,
+      "abs_tol": 1e-12,
+      "notes": "Synthetic 10 M_sun star empirical main-sequence lifetime (~31.6 Myr)."
+    },
+    {
+      "id": "SE-09",
+      "category": "invalid_input",
+      "function": "wien_peak_wavelength_m",
+      "inputs": {"temperature_k": 0.0},
+      "expected_exception": "ValueError",
+      "notes": "Reject absolute zero temperature."
+    },
+    {
+      "id": "SE-10",
+      "category": "invalid_input",
+      "function": "stefan_boltzmann_luminosity_w",
+      "inputs": {"radius_m": 6.957e8, "effective_temperature_k": -5000.0},
+      "expected_exception": "ValueError",
+      "notes": "Reject negative Kelvin temperature."
+    },
+    {
+      "id": "SE-11",
+      "category": "approximation_limit",
+      "function": "empirical_main_sequence_lifetime_gyr",
+      "inputs": {"mass_solar": 0.05},
+      "expected_exception": "ValueError",
+      "notes": "Reject sub-stellar brown dwarf mass below hydrogen-burning limit (0.08 M_sun)."
+    },
+    {
+      "id": "SE-12",
+      "category": "invalid_input",
+      "function": "schwarzschild_radius_m",
+      "inputs": {"mass_kg": "NaN"},
+      "special_float": true,
+      "expected_exception": "ValueError",
+      "notes": "Reject non-finite NaN mass."
+    }
+  ]
+}

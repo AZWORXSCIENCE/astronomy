@@ -1,0 +1,140 @@
+{
+  "schema_version": "1.1.0",
+  "id": "astronomy.extragalactic.galaxies",
+  "title": "Galaxies and Large-Scale Structure",
+  "domain": "astronomy",
+  "level": "beginner",
+  "version": "0.1.0",
+  "language": "en",
+  "license": "NOASSERTION",
+  "prerequisites": [
+    "astronomy.stellar.stars-evolution"
+  ],
+  "learning_objectives": [
+    "Describe the structure, stellar populations, and interstellar matter of the Milky Way and compare spiral, elliptical, and irregular galaxies.",
+    "Apply spherical Newtonian rotation models to infer enclosed mass and contrast Keplerian decline with observed flat galaxy rotation curves.",
+    "Explain observational evidence for supermassive black holes, active galactic nuclei, galaxy clusters, gravitational lensing, and the cosmic web.",
+    "Distinguish empirical evidence associated with dark matter from unresolved theoretical questions about its physical nature."
+  ],
+  "assumptions": [
+    "Enclosed-mass formula M(<r) = v_c^2 r / G assumes spherical symmetry and circular non-relativistic Newtonian orbits.",
+    "Flattened galactic disks, bars, and asymmetric drift require axisymmetric potential modeling beyond the spherical approximation.",
+    "Idealized Schwarzschild shadow diameter neglects black hole spin and relativistic accretion-flow radiative transfer."
+  ],
+  "equations": [
+    {
+      "latex": "v_c(r) = \\sqrt{\\frac{G M(<r)}{r}}",
+      "symbols": [
+        {
+          "symbol": "v_c(r)",
+          "meaning": "circular orbital speed at galactocentric radius r",
+          "unit": "m s^-1"
+        },
+        {
+          "symbol": "G",
+          "meaning": "Newtonian constant of gravitation",
+          "unit": "m^3 kg^-1 s^-2"
+        },
+        {
+          "symbol": "M(<r)",
+          "meaning": "dynamical mass enclosed within spherical radius r",
+          "unit": "kg"
+        },
+        {
+          "symbol": "r",
+          "meaning": "galactocentric radius",
+          "unit": "m"
+        }
+      ]
+    },
+    {
+      "latex": "M(<r) = \\frac{v_c(r)^2 r}{G}",
+      "symbols": [
+        {
+          "symbol": "M(<r)",
+          "meaning": "inferred spherical enclosed mass",
+          "unit": "kg"
+        },
+        {
+          "symbol": "v_c(r)",
+          "meaning": "observed circular speed",
+          "unit": "m s^-1"
+        },
+        {
+          "symbol": "r",
+          "meaning": "galactocentric radius",
+          "unit": "m"
+        }
+      ]
+    },
+    {
+      "latex": "T_{\\mathrm{gal}} = \\frac{2\\pi r}{v_c}",
+      "symbols": [
+        {
+          "symbol": "T_{\\mathrm{gal}}",
+          "meaning": "circular galactic orbital period",
+          "unit": "s"
+        },
+        {
+          "symbol": "r",
+          "meaning": "galactocentric radius",
+          "unit": "m"
+        },
+        {
+          "symbol": "v_c",
+          "meaning": "circular orbital speed",
+          "unit": "m s^-1"
+        }
+      ]
+    },
+    {
+      "latex": "\\theta_{\\mathrm{sh}} = \\frac{2\\sqrt{27}\\,GM}{c^2 D}",
+      "symbols": [
+        {
+          "symbol": "\\theta_{\\mathrm{sh}}",
+          "meaning": "idealized Schwarzschild black hole shadow angular diameter",
+          "unit": "rad"
+        },
+        {
+          "symbol": "M",
+          "meaning": "black hole mass",
+          "unit": "kg"
+        },
+        {
+          "symbol": "D",
+          "meaning": "angular-diameter distance",
+          "unit": "m"
+        },
+        {
+          "symbol": "c",
+          "meaning": "speed of light in vacuum",
+          "unit": "m s^-1"
+        }
+      ]
+    }
+  ],
+  "references": [
+    "blandhawthorn2016mw",
+    "eilers2019mw",
+    "gravity2022sgra",
+    "eht2022sgra",
+    "eht2019m87",
+    "zwicky1937coma",
+    "rubin1980rotation",
+    "clowe2006bullet",
+    "scrimgeour2012homogeneity",
+    "esa2026gaiadr4",
+    "fraknoi2022astronomy2e"
+  ],
+  "validation": {
+    "level": "L0",
+    "limitations": [
+      "Preliminary scientific research draft (v0.1.0); independent human review and formal licensing verification deferred.",
+      "The physical identity of dark matter has not been conclusively established via direct laboratory detection."
+    ]
+  },
+  "evidence": [
+    "evidence.md",
+    "test_cases.json"
+  ]
+}

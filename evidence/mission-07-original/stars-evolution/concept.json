@@ -1,0 +1,168 @@
+{
+  "schema_version": "1.1.0",
+  "id": "astronomy.stellar.stars-evolution",
+  "title": "Stellar Properties and Evolution",
+  "domain": "astronomy",
+  "level": "beginner",
+  "version": "0.1.0",
+  "language": "en",
+  "license": "NOASSERTION",
+  "prerequisites": [
+    "astronomy.fundamentals.scales-distances",
+    "astronomy.planetary.solar-system"
+  ],
+  "learning_objectives": [
+    "Explain star formation from molecular cloud collapse to protostars and hydrostatic equilibrium sustained by astrophysical nuclear fusion.",
+    "Apply the Stefan-Boltzmann law and Wien's displacement law to relate stellar radius, effective temperature, luminosity, and peak wavelength.",
+    "Interpret stellar absorption spectra, OBAFGKM spectral classification, and the Hertzsprung-Russell diagram.",
+    "Trace initial-mass-dependent stellar evolution from the main sequence through giant/supergiant phases to white dwarfs, neutron stars, and black holes."
+  ],
+  "assumptions": [
+    "Stefan-Boltzmann law defines effective temperature T_eff via an equivalent spherical blackbody; real stellar photospheres deviate from ideal Planck spectra.",
+    "Wien's displacement law applies to spectral radiance per unit wavelength B_lambda of an ideal blackbody.",
+    "Empirical mass-luminosity and main-sequence lifetime scalings apply approximately only to single, solar-metallicity, non-rotating stars over bounded mass ranges."
+  ],
+  "equations": [
+    {
+      "latex": "L = 4\\pi R^2 \\sigma T_{\\mathrm{eff}}^4",
+      "symbols": [
+        {
+          "symbol": "L",
+          "meaning": "bolometric stellar luminosity",
+          "unit": "W"
+        },
+        {
+          "symbol": "R",
+          "meaning": "stellar photospheric radius",
+          "unit": "m"
+        },
+        {
+          "symbol": "\\sigma",
+          "meaning": "Stefan-Boltzmann constant",
+          "unit": "W m^-2 K^-4"
+        },
+        {
+          "symbol": "T_{\\mathrm{eff}}",
+          "meaning": "effective surface temperature",
+          "unit": "K"
+        }
+      ]
+    },
+    {
+      "latex": "\\lambda_{\\max} = \\frac{b}{T}",
+      "symbols": [
+        {
+          "symbol": "\\lambda_{\\max}",
+          "meaning": "peak wavelength of blackbody spectral radiance B_lambda",
+          "unit": "m"
+        },
+        {
+          "symbol": "b",
+          "meaning": "Wien wavelength displacement law constant",
+          "unit": "m K"
+        },
+        {
+          "symbol": "T",
+          "meaning": "blackbody temperature",
+          "unit": "K"
+        }
+      ]
+    },
+    {
+      "latex": "\\frac{dP}{dr} = -\\frac{G M(r) \\rho(r)}{r^2}",
+      "symbols": [
+        {
+          "symbol": "P",
+          "meaning": "internal pressure",
+          "unit": "Pa"
+        },
+        {
+          "symbol": "r",
+          "meaning": "radial coordinate",
+          "unit": "m"
+        },
+        {
+          "symbol": "M(r)",
+          "meaning": "mass enclosed within radius r",
+          "unit": "kg"
+        },
+        {
+          "symbol": "\\rho(r)",
+          "meaning": "local mass density",
+          "unit": "kg m^-3"
+        }
+      ]
+    },
+    {
+      "latex": "\\frac{dm}{dt} = \\frac{L}{c^2}",
+      "symbols": [
+        {
+          "symbol": "dm/dt",
+          "meaning": "mass-equivalent energy radiation rate",
+          "unit": "kg s^-1"
+        },
+        {
+          "symbol": "L",
+          "meaning": "stellar luminosity",
+          "unit": "W"
+        },
+        {
+          "symbol": "c",
+          "meaning": "speed of light in vacuum",
+          "unit": "m s^-1"
+        }
+      ]
+    },
+    {
+      "latex": "R_s = \\frac{2GM}{c^2}",
+      "symbols": [
+        {
+          "symbol": "R_s",
+          "meaning": "Schwarzschild radius of a non-rotating black hole",
+          "unit": "m"
+        },
+        {
+          "symbol": "G",
+          "meaning": "Newtonian constant of gravitation",
+          "unit": "m^3 kg^-1 s^-2"
+        },
+        {
+          "symbol": "M",
+          "meaning": "black hole mass",
+          "unit": "kg"
+        },
+        {
+          "symbol": "c",
+          "meaning": "speed of light in vacuum",
+          "unit": "m s^-1"
+        }
+      ]
+    }
+  ],
+  "references": [
+    "mohr2025codata",
+    "iau2015resb2",
+    "iau2015resb3",
+    "nasa_sun_factsheet",
+    "pecaut2013spt",
+    "bond2017sirius",
+    "gaia2018hrd",
+    "gaia2024bh3",
+    "esa2026gaiadr4",
+    "chandrasekhar1931wd",
+    "fonseca2021ns",
+    "abbott2016gw150914",
+    "fraknoi2022astronomy2e"
+  ],
+  "validation": {
+    "level": "L0",
+    "limitations": [
+      "Preliminary scientific research draft (v0.1.0); independent human review and formal licensing verification deferred.",
+      "Simplified single-star evolutionary tracks omit binary interactions, rotation, magnetic fields, and metallicity variations."
+    ]
+  },
+  "evidence": [
+    "astronomy/concepts/stars-evolution/evidence.md",
+    "astronomy/concepts/stars-evolution/test_cases.json"
+  ]
+}

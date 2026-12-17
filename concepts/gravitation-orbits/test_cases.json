@@ -1,0 +1,130 @@
+{
+  "concept_id": "astronomy.mechanics.gravitation-orbits",
+  "version": "0.1.0",
+  "tolerance_policy": {
+    "default_rel_tol": 1e-12,
+    "default_abs_tol": 1e-9,
+    "justification": "Closed-form float64 algebraic and square-root operations match 50-digit mpmath to <= 2e-16 relative error."
+  },
+  "execution_status": {
+    "sandbox_verified": true,
+    "sandbox_environment": "Python 3.11.8 vs. 50-digit mpmath (2026-12-17)",
+    "sandbox_passed": 12,
+    "sandbox_failed": 0,
+    "repository_ci_executed": false
+  },
+  "test_cases": [
+    {
+      "id": "GO-01",
+      "category": "normal_synthetic",
+      "function": "gravitational_force_n",
+      "inputs": {"m1_kg": 1.0e24, "m2_kg": 1.0e24, "separation_m": 1.0e9},
+      "expected": 6.6743e19,
+      "rel_tol": 1e-12,
+      "abs_tol": 1e-6,
+      "notes": "Synthetic two-body force check using CODATA 2022 G."
+    },
+    {
+      "id": "GO-02",
+      "category": "normal_observed",
+      "function": "barycenter_distance_from_m1_m",
+      "inputs": {"m1_kg": 5.97217e24, "m2_kg": 0.07346e24, "separation_m": 384400000.0},
+      "expected": 4670815.779331517,
+      "rel_tol": 1e-12,
+      "abs_tol": 1e-6,
+      "notes": "Earth-Moon barycenter from Earth center (~4670.8 km, inside Earth)."
+    },
+    {
+      "id": "GO-03",
+      "category": "normal_nominal",
+      "function": "circular_orbital_speed_m_s",
+      "inputs": {"gm_m3_s2": 1.3271244e20, "radius_m": 149597870700.0},
+      "expected": 29784.691829676933,
+      "rel_tol": 1e-12,
+      "abs_tol": 1e-9,
+      "notes": "Idealized circular orbit speed at 1 au around nominal Sun."
+    },
+    {
+      "id": "GO-04",
+      "category": "normal_nominal",
+      "function": "orbital_period_s",
+      "inputs": {"gm_m3_s2": 1.3271244e20, "semi_major_axis_m": 149597870700.0},
+      "expected": 31558196.02038122,
+      "rel_tol": 1e-12,
+      "abs_tol": 1e-6,
+      "notes": "Kepler's third law period at 1 au (365.25690 days)."
+    },
+    {
+      "id": "GO-05",
+      "category": "normal_elliptical",
+      "function": "vis_viva_speed_m_s",
+      "inputs": {"gm_m3_s2": 1.3271244e20, "radius_m": 147098057369.5123, "semi_major_axis_m": 149597870700.0},
+      "expected": 30286.629367670874,
+      "rel_tol": 1e-12,
+      "abs_tol": 1e-9,
+      "notes": "Idealized Earth perihelion speed (~30.287 km/s)."
+    },
+    {
+      "id": "GO-06",
+      "category": "normal_nominal",
+      "function": "escape_speed_m_s",
+      "inputs": {"gm_m3_s2": 3.986004e14, "radius_m": 6371008.4},
+      "expected": 11186.127730552533,
+      "rel_tol": 1e-12,
+      "abs_tol": 1e-9,
+      "notes": "Idealized Earth escape speed from volumetric mean radius."
+    },
+    {
+      "id": "GO-07",
+      "category": "relativistic_correction",
+      "function": "gr_perihelion_precession_rad_per_orbit",
+      "inputs": {"gm_m3_s2": 1.3271244e20, "semi_major_axis_m": 57909000000.0, "eccentricity": 0.20563069},
+      "expected": 5.018668778296332e-07,
+      "rel_tol": 1e-12,
+      "abs_tol": 1e-18,
+      "notes": "Mercury GR perihelion advance per orbit (~42.98 arcsec/century)."
+    },
+    {
+      "id": "GO-08",
+      "category": "boundary_circular",
+      "function": "gr_perihelion_precession_rad_per_orbit",
+      "inputs": {"gm_m3_s2": 1.3271244e20, "semi_major_axis_m": 149597870700.0, "eccentricity": 0.0},
+      "expected": 1.860569679209353e-07,
+      "rel_tol": 1e-12,
+      "abs_tol": 1e-18,
+      "notes": "Zero-eccentricity boundary for GR precession formula."
+    },
+    {
+      "id": "GO-09",
+      "category": "invalid_input",
+      "function": "vis_viva_speed_m_s",
+      "inputs": {"gm_m3_s2": 1.3271244e20, "radius_m": 300000000000.0, "semi_major_axis_m": 149597870700.0},
+      "expected_exception": "ValueError",
+      "notes": "Reject r >= 2a for bound elliptical orbit."
+    },
+    {
+      "id": "GO-10",
+      "category": "invalid_input",
+      "function": "gr_perihelion_precession_rad_per_orbit",
+      "inputs": {"gm_m3_s2": 1.3271244e20, "semi_major_axis_m": 57909000000.0, "eccentricity": 1.0},
+      "expected_exception": "ValueError",
+      "notes": "Reject parabolic/unbound eccentricity e >= 1."
+    },
+    {
+      "id": "GO-11",
+      "category": "invalid_input",
+      "function": "gravitational_force_n",
+      "inputs": {"m1_kg": 1.0, "m2_kg": 1.0, "separation_m": 0.0},
+      "expected_exception": "ValueError",
+      "notes": "Reject zero separation singularity."
+    },
+    {
+      "id": "GO-12",
+      "category": "invalid_input",
+      "function": "escape_speed_m_s",
+      "inputs": {"gm_m3_s2": true, "radius_m": 6371008.4},
+      "expected_exception": "TypeError",
+      "notes": "Reject boolean masquerading as int."
+    }
+  ]
+}

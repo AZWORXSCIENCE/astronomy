@@ -1,0 +1,146 @@
+{
+  "schema_version": "1.1.0",
+  "id": "astronomy.planetary.solar-system",
+  "title": "Solar System and Planetary Properties",
+  "domain": "astronomy",
+  "level": "beginner",
+  "version": "0.1.0",
+  "language": "en",
+  "license": "NOASSERTION",
+  "prerequisites": [
+    "astronomy.mechanics.gravitation-orbits"
+  ],
+  "learning_objectives": [
+    "Describe planetary system formation and Solar System architecture across the Sun, terrestrial planets, giant planets, dwarf planets, moons, asteroids, and comets.",
+    "Compute planetary bulk density, surface gravity, effective equatorial gravity, escape velocity, and radiative equilibrium temperature.",
+    "Compare planetary atmospheres, rotation, revolution, and orbital characteristics using authoritative observed datasets.",
+    "Summarize exoplanet detection methods, exoplanet diversity, and conceptual planetary habitability."
+  ],
+  "assumptions": [
+    "Spherical volumetric mean radius is used for bulk density calculations.",
+    "Newtonian surface gravity g = GM/R^2 neglects centrifugal rotation and non-spherical J2 harmonics unless explicitly modeled.",
+    "Radiative equilibrium temperature neglects atmospheric greenhouse warming and internal planetary heat flux."
+  ],
+  "equations": [
+    {
+      "latex": "\\bar{\\rho} = \\frac{3M}{4\\pi R^3}",
+      "symbols": [
+        {
+          "symbol": "\\bar{\\rho}",
+          "meaning": "mean spherical bulk density",
+          "unit": "kg m^-3"
+        },
+        {
+          "symbol": "M",
+          "meaning": "planetary mass",
+          "unit": "kg"
+        },
+        {
+          "symbol": "R",
+          "meaning": "volumetric mean radius",
+          "unit": "m"
+        }
+      ]
+    },
+    {
+      "latex": "g = \\frac{GM}{R^2}",
+      "symbols": [
+        {
+          "symbol": "g",
+          "meaning": "Newtonian spherical surface gravity",
+          "unit": "m s^-2"
+        },
+        {
+          "symbol": "G",
+          "meaning": "Newtonian constant of gravitation",
+          "unit": "m^3 kg^-1 s^-2"
+        },
+        {
+          "symbol": "M",
+          "meaning": "planetary mass",
+          "unit": "kg"
+        },
+        {
+          "symbol": "R",
+          "meaning": "planetary radius",
+          "unit": "m"
+        }
+      ]
+    },
+    {
+      "latex": "g_{\\mathrm{eff,eq}} = \\frac{GM}{R_{\\mathrm{eq}}^2} - \\left(\\frac{2\\pi}{P_{\\mathrm{rot}}}\\right)^2 R_{\\mathrm{eq}}",
+      "symbols": [
+        {
+          "symbol": "g_{\\mathrm{eff,eq}}",
+          "meaning": "first-order effective equatorial gravity",
+          "unit": "m s^-2"
+        },
+        {
+          "symbol": "R_{\\mathrm{eq}}",
+          "meaning": "equatorial radius",
+          "unit": "m"
+        },
+        {
+          "symbol": "P_{\\mathrm{rot}}",
+          "meaning": "sidereal rotation period",
+          "unit": "s"
+        }
+      ]
+    },
+    {
+      "latex": "T_{\\mathrm{eq}} = \\left[\\frac{L_\\star (1 - A_B)}{16\\pi\\sigma d^2}\\right]^{1/4}",
+      "symbols": [
+        {
+          "symbol": "T_{\\mathrm{eq}}",
+          "meaning": "airless fast-rotator radiative equilibrium temperature",
+          "unit": "K"
+        },
+        {
+          "symbol": "L_\\star",
+          "meaning": "host star bolometric luminosity",
+          "unit": "W"
+        },
+        {
+          "symbol": "A_B",
+          "meaning": "Bond albedo",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "\\sigma",
+          "meaning": "Stefan-Boltzmann constant",
+          "unit": "W m^-2 K^-4"
+        },
+        {
+          "symbol": "d",
+          "meaning": "orbital distance from star",
+          "unit": "m"
+        }
+      ]
+    }
+  ],
+  "references": [
+    "iau2006resb5",
+    "iau2015resb3",
+    "jpl_ssd_phys_par",
+    "nasa_planetary_factsheet",
+    "nasa_sun_factsheet",
+    "nasa_moon_factsheet",
+    "nasa_exoplanets_2026",
+    "connelly2012cai",
+    "alma2015hltau",
+    "mayor1995pegasi",
+    "kopparapu2013hz",
+    "fraknoi2022astronomy2e"
+  ],
+  "validation": {
+    "level": "L0",
+    "limitations": [
+      "Preliminary scientific research draft (v0.1.0); independent human review and formal licensing verification deferred.",
+      "SI planetary mass uncertainties are limited by the 2.2e-5 relative uncertainty of G."
+    ]
+  },
+  "evidence": [
+    "astronomy/concepts/solar-system/evidence.md",
+    "astronomy/concepts/solar-system/test_cases.json"
+  ]
+}

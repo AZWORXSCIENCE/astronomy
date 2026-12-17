@@ -1,0 +1,141 @@
+{
+  "concept_id": "astronomy.cosmology.expansion",
+  "version": "0.1.0",
+  "tolerance_policy": {
+    "default_rel_tol": 1e-12,
+    "quadrature_rel_tol": 1e-9,
+    "default_abs_tol": 1e-12,
+    "justification": "Closed-form formulas match 50-digit mpmath to <= 1e-15; 1000-step composite Simpson quadrature achieves <= 1.2e-14 error on smooth Friedmann integrands, validated against a 1e-9 policy."
+  },
+  "execution_status": {
+    "sandbox_verified": true,
+    "sandbox_environment": "Python 3.11.8 vs. 50-digit mpmath (2026-12-17)",
+    "sandbox_passed": 13,
+    "sandbox_failed": 0,
+    "repository_ci_executed": false
+  },
+  "test_cases": [
+    {
+      "id": "CO-01",
+      "category": "boundary",
+      "function": "scale_factor_from_redshift",
+      "inputs": {"z": 0.0},
+      "expected": 1.0,
+      "rel_tol": 1e-15,
+      "abs_tol": 0.0,
+      "notes": "Present cosmic epoch z = 0 corresponds to a(t0) = 1."
+    },
+    {
+      "id": "CO-02",
+      "category": "normal_observed",
+      "function": "scale_factor_from_redshift",
+      "inputs": {"z": 1089.92},
+      "expected": 0.0009166575000916658,
+      "rel_tol": 1e-12,
+      "abs_tol": 1e-15,
+      "notes": "Scale factor at CMB recombination (Planck 2018 Table 2 z_* = 1089.92)."
+    },
+    {
+      "id": "CO-03",
+      "category": "normal_synthetic",
+      "function": "cosmological_redshift_from_wavelengths",
+      "inputs": {"lambda_obs_m": 721.908e-9, "lambda_emit_m": 656.28e-9},
+      "expected": 0.1,
+      "rel_tol": 1e-12,
+      "abs_tol": 1e-12,
+      "notes": "H-alpha spectral line redshifted by exactly z = 0.1."
+    },
+    {
+      "id": "CO-04",
+      "category": "unit_conversion",
+      "function": "hubble_constant_to_si",
+      "inputs": {"h0_km_s_mpc": 67.36},
+      "expected": 2.1829889293697243e-18,
+      "rel_tol": 1e-12,
+      "abs_tol": 1e-30,
+      "notes": "Planck 2018 H0 = 67.36 km s^-1 Mpc^-1 converted to SI s^-1."
+    },
+    {
+      "id": "CO-05",
+      "category": "normal_model_dependent",
+      "function": "hubble_time_gyr",
+      "inputs": {"h0_km_s_mpc": 67.36},
+      "expected": 14.515917780296752,
+      "rel_tol": 1e-12,
+      "abs_tol": 1e-12,
+      "notes": "Hubble time 1/H0 for Planck 2018 H0 (~14.516 Gyr, vs exact Lambda-CDM age 13.797 Gyr)."
+    },
+    {
+      "id": "CO-06",
+      "category": "normal_low_z_approx",
+      "function": "low_redshift_distance_mpc",
+      "inputs": {"z": 0.01, "h0_km_s_mpc": 67.36},
+      "expected": 44.506006235154395,
+      "rel_tol": 1e-12,
+      "abs_tol": 1e-12,
+      "notes": "Linear Hubble-Lemaitre distance at z = 0.01 (~44.51 Mpc)."
+    },
+    {
+      "id": "CO-07",
+      "category": "normal_model_dependent",
+      "function": "critical_density_kg_m3",
+      "inputs": {"h0_km_s_mpc": 67.36},
+      "expected": 8.5227301510874e-27,
+      "rel_tol": 1e-12,
+      "abs_tol": 1e-38,
+      "notes": "Present flat-universe critical density for Planck H0."
+    },
+    {
+      "id": "CO-08",
+      "category": "normal_lcdm_quadrature",
+      "function": "flat_lcdm_comoving_distance_mpc",
+      "inputs": {"z": 0.1, "h0_km_s_mpc": 67.36, "omega_m": 0.3153, "omega_r": 0.0, "steps": 1000},
+      "expected": 434.3590836345119,
+      "rel_tol": 1e-9,
+      "abs_tol": 1e-9,
+      "notes": "Flat Lambda-CDM comoving distance at z = 0.1 (vs linear 445.06 Mpc, ~2.5% divergence)."
+    },
+    {
+      "id": "CO-09",
+      "category": "normal_lcdm_quadrature",
+      "function": "flat_lcdm_comoving_distance_mpc",
+      "inputs": {"z": 1.0, "h0_km_s_mpc": 67.36, "omega_m": 0.3153, "omega_r": 0.0, "steps": 1000},
+      "expected": 3402.6925373982967,
+      "rel_tol": 1e-9,
+      "abs_tol": 1e-9,
+      "notes": "Flat Lambda-CDM comoving distance at z = 1.0 (vs naive linear 4450.6 Mpc)."
+    },
+    {
+      "id": "CO-10",
+      "category": "approximation_limit",
+      "function": "low_redshift_distance_mpc",
+      "inputs": {"z": 0.5, "h0_km_s_mpc": 67.36},
+      "expected_exception": "ValueError",
+      "notes": "Enforce low-redshift validity bound (default max_z = 0.1)."
+    },
+    {
+      "id": "CO-11",
+      "category": "invalid_input",
+      "function": "scale_factor_from_redshift",
+      "inputs": {"z": -0.2},
+      "expected_exception": "ValueError",
+      "notes": "Reject blueshift / negative cosmological redshift in cosmological scale factor helper."
+    },
+    {
+      "id": "CO-12",
+      "category": "invalid_input",
+      "function": "hubble_time_gyr",
+      "inputs": {"h0_km_s_mpc": 0.0},
+      "expected_exception": "ValueError",
+      "notes": "Reject zero Hubble constant."
+    },
+    {
+      "id": "CO-13",
+      "category": "invalid_input",
+      "function": "flat_lcdm_comoving_distance_mpc",
+      "inputs": {"z": 0.5, "h0_km_s_mpc": 67.36, "omega_m": 1.2},
+      "expected_exception": "ValueError",
+      "notes": "Reject Omega_m > 1 in flat non-negative Lambda model."
+    }
+  ]
+}
