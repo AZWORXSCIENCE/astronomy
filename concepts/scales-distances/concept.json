@@ -1,0 +1,159 @@
+{
+  "schema_version": "1.1.0",
+  "id": "astronomy.fundamentals.scales-distances",
+  "title": "Astronomical Scales and Distances",
+  "domain": "astronomy",
+  "level": "beginner",
+  "version": "0.1.0",
+  "language": "en",
+  "license": "NOASSERTION",
+  "prerequisites": [
+    "physics.measurement.si-units",
+    "math.algebra.linear-equations"
+  ],
+  "learning_objectives": [
+    "Express astronomical lengths using scientific notation and convert accurately among SI meters, astronomical units (au), light-years (ly), and parsecs (pc).",
+    "Distinguish strictly between units of distance (light-years, parsecs) and units of time (Julian years, light-travel time).",
+    "Derive and apply exact and small-angle angular size formulas and trigonometric stellar parallax to estimate astronomical distances.",
+    "Relate apparent magnitude, absolute magnitude, distance modulus, and flux ratios, and explain uncertainty propagation along the cosmic distance ladder."
+  ],
+  "assumptions": [
+    "Euclidean three-dimensional geometry applies for local Solar System and Galactic parallax measurements.",
+    "Small-angle approximations apply only where angular sizes or parallaxes are much smaller than 1 radian.",
+    "Vacuum speed of light c = 299 792 458 m s^-1 is constant; interstellar dispersion and Shapiro delay are neglected.",
+    "Dust-free distance modulus neglects interstellar extinction A_lambda unless explicitly added."
+  ],
+  "equations": [
+    {
+      "latex": "1\\,\\mathrm{au} = 149\\,597\\,870\\,700\\,\\mathrm{m}",
+      "symbols": [
+        {
+          "symbol": "\\mathrm{au}",
+          "meaning": "astronomical unit of length (exact IAU 2012 definition)",
+          "unit": "m"
+        }
+      ]
+    },
+    {
+      "latex": "1\\,\\mathrm{ly} = c \\cdot t_{\\mathrm{J}} = 9\\,460\\,730\\,472\\,580\\,800\\,\\mathrm{m}",
+      "symbols": [
+        {
+          "symbol": "c",
+          "meaning": "speed of light in vacuum",
+          "unit": "m s^-1"
+        },
+        {
+          "symbol": "t_{\\mathrm{J}}",
+          "meaning": "Julian year (365.25 days = 31 557 600 s)",
+          "unit": "s"
+        }
+      ]
+    },
+    {
+      "latex": "1\\,\\mathrm{pc} = \\frac{648\\,000}{\\pi}\\,\\mathrm{au} \\approx 3.085\\,677\\,581 \\times 10^{16}\\,\\mathrm{m}",
+      "symbols": [
+        {
+          "symbol": "\\mathrm{pc}",
+          "meaning": "parsec (IAU 2015 small-angle definition)",
+          "unit": "m"
+        }
+      ]
+    },
+    {
+      "latex": "d_{\\mathrm{pc}} = \\frac{1}{p_{\\mathrm{arcsec}}}",
+      "symbols": [
+        {
+          "symbol": "d_{\\mathrm{pc}}",
+          "meaning": "heliocentric distance in parsecs",
+          "unit": "pc"
+        },
+        {
+          "symbol": "p_{\\mathrm{arcsec}}",
+          "meaning": "annual trigonometric parallax angle",
+          "unit": "arcsec"
+        }
+      ]
+    },
+    {
+      "latex": "\\theta = 2\\arctan\\!\\left(\\frac{D}{2d}\\right) \\approx \\frac{D}{d}",
+      "symbols": [
+        {
+          "symbol": "\\theta",
+          "meaning": "angular diameter",
+          "unit": "rad"
+        },
+        {
+          "symbol": "D",
+          "meaning": "linear diameter perpendicular to line of sight",
+          "unit": "m"
+        },
+        {
+          "symbol": "d",
+          "meaning": "distance to object",
+          "unit": "m"
+        }
+      ]
+    },
+    {
+      "latex": "t_{\\mathrm{light}} = \\frac{d}{c}",
+      "symbols": [
+        {
+          "symbol": "t_{\\mathrm{light}}",
+          "meaning": "vacuum light-travel time",
+          "unit": "s"
+        },
+        {
+          "symbol": "d",
+          "meaning": "Euclidean distance",
+          "unit": "m"
+        },
+        {
+          "symbol": "c",
+          "meaning": "speed of light in vacuum",
+          "unit": "m s^-1"
+        }
+      ]
+    },
+    {
+      "latex": "m - M = 5\\log_{10}\\!\\left(\\frac{d_{\\mathrm{pc}}}{10\\,\\mathrm{pc}}\\right)",
+      "symbols": [
+        {
+          "symbol": "m",
+          "meaning": "apparent magnitude",
+          "unit": "mag"
+        },
+        {
+          "symbol": "M",
+          "meaning": "absolute magnitude at 10 pc",
+          "unit": "mag"
+        },
+        {
+          "symbol": "d_{\\mathrm{pc}}",
+          "meaning": "distance in parsecs (dust-free)",
+          "unit": "pc"
+        }
+      ]
+    }
+  ],
+  "references": [
+    "bipm2026si",
+    "mohr2025codata",
+    "iau2012resb2",
+    "iau2015resb2",
+    "iau_measuring",
+    "esa2026gaiadr4",
+    "gaia2023dr3",
+    "fraknoi2022astronomy2e"
+  ],
+  "validation": {
+    "level": "L0",
+    "limitations": [
+      "Preliminary scientific research draft (v0.1.0); independent human review and formal licensing verification deferred.",
+      "Euclidean parallax and static light-travel time break down at cosmological distances."
+    ]
+  },
+  "evidence": [
+    "evidence.md",
+    "test_cases.json"
+  ]
+}

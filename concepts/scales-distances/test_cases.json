@@ -1,0 +1,163 @@
+{
+  "concept_id": "astronomy.fundamentals.scales-distances",
+  "version": "0.1.0",
+  "tolerance_policy": {
+    "default_rel_tol": 1e-12,
+    "default_abs_tol": 1e-12,
+    "justification": "IEEE 754 float64 closed-form arithmetic achieves <= 1e-15 relative error; 1e-12 guards against cross-platform libm rounding while preserving 12-digit accuracy."
+  },
+  "special_float_tokens": {
+    "NaN": "float('nan')",
+    "Infinity": "float('inf')"
+  },
+  "execution_status": {
+    "sandbox_verified": true,
+    "sandbox_environment": "Python 3.11.8 vs. 50-digit mpmath (2026-12-17)",
+    "sandbox_passed": 15,
+    "sandbox_failed": 0,
+    "repository_ci_executed": false
+  },
+  "test_cases": [
+    {
+      "id": "SD-01",
+      "category": "unit_conversion",
+      "function": "convert_distance",
+      "inputs": {"value": 1.0, "from_unit": "au", "to_unit": "m"},
+      "expected": 149597870700.0,
+      "rel_tol": 1e-15,
+      "abs_tol": 0.0,
+      "notes": "Exact IAU 2012 Resolution B2 definition of 1 au."
+    },
+    {
+      "id": "SD-02",
+      "category": "unit_conversion",
+      "function": "convert_distance",
+      "inputs": {"value": 1.0, "from_unit": "ly", "to_unit": "m"},
+      "expected": 9460730472580800.0,
+      "rel_tol": 1e-15,
+      "abs_tol": 0.0,
+      "notes": "Exact IAU light-year product c * 31,557,600 s."
+    },
+    {
+      "id": "SD-03",
+      "category": "unit_conversion",
+      "function": "convert_distance",
+      "inputs": {"value": 1.0, "from_unit": "pc", "to_unit": "ly"},
+      "expected": 3.2615637771674337,
+      "rel_tol": 1e-12,
+      "abs_tol": 1e-12,
+      "notes": "Independent mpmath ratio of IAU 2015 parsec to light-year."
+    },
+    {
+      "id": "SD-04",
+      "category": "normal",
+      "function": "light_travel_time_s",
+      "inputs": {"distance_m": 149597870700.0},
+      "expected": 499.00478383615643,
+      "rel_tol": 1e-12,
+      "abs_tol": 1e-12,
+      "notes": "Vacuum light-travel time across exactly 1 au."
+    },
+    {
+      "id": "SD-05",
+      "category": "boundary",
+      "function": "light_travel_time_s",
+      "inputs": {"distance_m": 0.0},
+      "expected": 0.0,
+      "rel_tol": 0.0,
+      "abs_tol": 0.0,
+      "notes": "Zero distance boundary yields zero light-travel time."
+    },
+    {
+      "id": "SD-06",
+      "category": "normal_observed",
+      "function": "parallax_to_distance_pc",
+      "inputs": {"parallax_arcsec": 0.7680665},
+      "expected": 1.3019705975979945,
+      "rel_tol": 1e-12,
+      "abs_tol": 1e-12,
+      "notes": "Observed Gaia DR3 parallax of Proxima Centauri (768.0665 mas)."
+    },
+    {
+      "id": "SD-07",
+      "category": "normal_exact",
+      "function": "angular_diameter_rad",
+      "inputs": {"linear_diameter_m": 1391400000.0, "distance_m": 149597870700.0, "exact": true},
+      "expected": 0.009300867472835619,
+      "rel_tol": 1e-12,
+      "abs_tol": 1e-15,
+      "notes": "Exact angular diameter of nominal Sun (2 * R_sun^N) at 1 au."
+    },
+    {
+      "id": "SD-08",
+      "category": "approximation_small_angle",
+      "function": "angular_diameter_rad",
+      "inputs": {"linear_diameter_m": 1391400000.0, "distance_m": 149597870700.0, "exact": false},
+      "expected": 0.009300934521924315,
+      "rel_tol": 1e-12,
+      "abs_tol": 1e-15,
+      "notes": "Small-angle approximation for nominal Sun at 1 au (rel diff 7.21e-6 vs exact)."
+    },
+    {
+      "id": "SD-09",
+      "category": "normal_synthetic",
+      "function": "distance_modulus_to_absolute_magnitude",
+      "inputs": {"apparent_mag": 8.5, "distance_pc": 100.0},
+      "expected": 3.5,
+      "rel_tol": 1e-12,
+      "abs_tol": 1e-12,
+      "notes": "Synthetic dust-free star at 100 pc."
+    },
+    {
+      "id": "SD-10",
+      "category": "normal_synthetic",
+      "function": "flux_ratio_from_magnitudes",
+      "inputs": {"m1": 1.0, "m2": 6.0},
+      "expected": 100.0,
+      "rel_tol": 1e-12,
+      "abs_tol": 1e-12,
+      "notes": "Pogson scale definition: Delta m = -5 corresponds to exact flux ratio 100."
+    },
+    {
+      "id": "SD-11",
+      "category": "invalid_input",
+      "function": "parallax_to_distance_pc",
+      "inputs": {"parallax_arcsec": 0.0},
+      "expected_exception": "ValueError",
+      "notes": "Strictly positive parallax constraint."
+    },
+    {
+      "id": "SD-12",
+      "category": "invalid_input",
+      "function": "parallax_to_distance_pc",
+      "inputs": {"parallax_arcsec": -0.5},
+      "expected_exception": "ValueError",
+      "notes": "Reject negative parallax."
+    },
+    {
+      "id": "SD-13",
+      "category": "approximation_limit",
+      "function": "parallax_to_distance_pc",
+      "inputs": {"parallax_arcsec": 3600.0},
+      "expected_exception": "ValueError",
+      "notes": "Enforce small-angle stellar parallax upper bound (< 1 deg)."
+    },
+    {
+      "id": "SD-14",
+      "category": "invalid_input",
+      "function": "convert_distance",
+      "inputs": {"value": "NaN", "from_unit": "au", "to_unit": "m"},
+      "special_float": true,
+      "expected_exception": "ValueError",
+      "notes": "Reject non-finite NaN distance."
+    },
+    {
+      "id": "SD-15",
+      "category": "invalid_input",
+      "function": "convert_distance",
+      "inputs": {"value": 1.0, "from_unit": "furlong", "to_unit": "m"},
+      "expected_exception": "ValueError",
+      "notes": "Reject unsupported unit string."
+    }
+  ]
+}

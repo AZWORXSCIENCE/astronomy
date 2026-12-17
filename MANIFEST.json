@@ -1,0 +1,99 @@
+{
+  "bundle_name": "AZWORXSCIENCE-Astronomy-Mission07",
+  "organization": "AZWORXSCIENCE",
+  "founder": "Muhammad Fahrul Azwar",
+  "target_repository": "https://github.com/AZWORXSCIENCE/astronomy",
+  "core_schema_version": "1.1.0",
+  "core_schema_commit": "16d090220a187edf243872b5ce0cd663b1ad7dd5",
+  "version": "0.1.0",
+  "validation_level": "L0",
+  "license": "NOASSERTION",
+  "date_generated": "2026-12-17",
+  "delivery_format": "Downloadable ZIP archive (AZWORXSCIENCE-Astronomy-Mission07.zip) containing all 53 individual Markdown, JSON, Python, and BibTeX files",
+  "summary_counts": {
+    "concepts_completed": 6,
+    "concepts_target": 6,
+    "concept_files_supplied": 48,
+    "shared_files_supplied": 5,
+    "total_files_supplied": 53,
+    "total_files_target": 53,
+    "missing_or_incomplete_files": []
+  },
+  "governance_status": {
+    "independent_human_review": "deferred",
+    "formal_rights_and_license_verification": "deferred",
+    "scientific_certification": "not_granted",
+    "repository_activation": "pending_separate_founder_approval"
+  },
+  "verification_record": {
+    "sandbox_python_version": "3.11.8",
+    "schema_validator_executed": "jsonschema 4.17.3 Draft202012Validator (6/6 concept.json passed, 0 errors)",
+    "computational_tests_executed": "72/72 passed against independent reference calculations",
+    "unexecuted_checks": [
+      "AZWORXSCIENCE/core repository CLI validator and CI workflow",
+      "Post-extraction pytest run on unpacked disk files",
+      "Independent human L3 reproduction and L4 expert scientific review"
+    ]
+  },
+  "files": [
+    {"path": "RESEARCH_SUMMARY.md", "scope": "shared", "concept_id": null, "status": "supplied"},
+    {"path": "CONCEPT_DEPENDENCIES.json", "scope": "shared", "concept_id": null, "status": "supplied"},
+    {"path": "SOURCE_REGISTRY.json", "scope": "shared", "concept_id": null, "status": "supplied"},
+    {"path": "REFERENCES.bib", "scope": "shared", "concept_id": null, "status": "supplied"},
+    {"path": "MANIFEST.json", "scope": "shared", "concept_id": null, "status": "supplied"},
+
+    {"path": "astronomy/concepts/scales-distances/concept.json", "scope": "concept", "concept_id": "astronomy.fundamentals.scales-distances", "status": "supplied"},
+    {"path": "astronomy/concepts/scales-distances/theory.md", "scope": "concept", "concept_id": "astronomy.fundamentals.scales-distances", "status": "supplied"},
+    {"path": "astronomy/concepts/scales-distances/learn.id.md", "scope": "concept", "concept_id": "astronomy.fundamentals.scales-distances", "status": "supplied"},
+    {"path": "astronomy/concepts/scales-distances/derivation.md", "scope": "concept", "concept_id": "astronomy.fundamentals.scales-distances", "status": "supplied"},
+    {"path": "astronomy/concepts/scales-distances/examples.py", "scope": "concept", "concept_id": "astronomy.fundamentals.scales-distances", "status": "supplied"},
+    {"path": "astronomy/concepts/scales-distances/test_cases.json", "scope": "concept", "concept_id": "astronomy.fundamentals.scales-distances", "status": "supplied"},
+    {"path": "astronomy/concepts/scales-distances/references.bib", "scope": "concept", "concept_id": "astronomy.fundamentals.scales-distances", "status": "supplied"},
+    {"path": "astronomy/concepts/scales-distances/evidence.md", "scope": "concept", "concept_id": "astronomy.fundamentals.scales-distances", "status": "supplied"},
+
+    {"path": "astronomy/concepts/gravitation-orbits/concept.json", "scope": "concept", "concept_id": "astronomy.mechanics.gravitation-orbits", "status": "supplied"},
+    {"path": "astronomy/concepts/gravitation-orbits/theory.md", "scope": "concept", "concept_id": "astronomy.mechanics.gravitation-orbits", "status": "supplied"},
+    {"path": "astronomy/concepts/gravitation-orbits/learn.id.md", "scope": "concept", "concept_id": "astronomy.mechanics.gravitation-orbits", "status": "supplied"},
+    {"path": "astronomy/concepts/gravitation-orbits/derivation.md", "scope": "concept", "concept_id": "astronomy.mechanics.gravitation-orbits", "status": "supplied"},
+    {"path": "astronomy/concepts/gravitation-orbits/examples.py", "scope": "concept", "concept_id": "astronomy.mechanics.gravitation-orbits", "status": "supplied"},
+    {"path": "astronomy/concepts/gravitation-orbits/test_cases.json", "scope": "concept", "concept_id": "astronomy.mechanics.gravitation-orbits", "status": "supplied"},
+    {"path": "astronomy/concepts/gravitation-orbits/references.bib", "scope": "concept", "concept_id": "astronomy.mechanics.gravitation-orbits", "status": "supplied"},
+    {"path": "astronomy/concepts/gravitation-orbits/evidence.md", "scope": "concept", "concept_id": "astronomy.mechanics.gravitation-orbits", "status": "supplied"},
+
+    {"path": "astronomy/concepts/solar-system/concept.json", "scope": "concept", "concept_id": "astronomy.planetary.solar-system", "status": "supplied"},
+    {"path": "astronomy/concepts/solar-system/theory.md", "scope": "concept", "concept_id": "astronomy.planetary.solar-system", "status": "supplied"},
+    {"path": "astronomy/concepts/solar-system/learn.id.md", "scope": "concept", "concept_id": "astronomy.planetary.solar-system", "status": "supplied"},
+    {"path": "astronomy/concepts/solar-system/derivation.md", "scope": "concept", "concept_id": "astronomy.planetary.solar-system", "status": "supplied"},
+    {"path": "astronomy/concepts/solar-system/examples.py", "scope": "concept", "concept_id": "astronomy.planetary.solar-system", "status": "supplied"},
+    {"path": "astronomy/concepts/solar-system/test_cases.json", "scope": "concept", "concept_id": "astronomy.planetary.solar-system", "status": "supplied"},
+    {"path": "astronomy/concepts/solar-system/references.bib", "scope": "concept", "concept_id": "astronomy.planetary.solar-system", "status": "supplied"},
+    {"path": "astronomy/concepts/solar-system/evidence.md", "scope": "concept", "concept_id": "astronomy.planetary.solar-system", "status": "supplied"},
+
+    {"path": "astronomy/concepts/stars-evolution/concept.json", "scope": "concept", "concept_id": "astronomy.stellar.stars-evolution", "status": "supplied"},
+    {"path": "astronomy/concepts/stars-evolution/theory.md", "scope": "concept", "concept_id": "astronomy.stellar.stars-evolution", "status": "supplied"},
+    {"path": "astronomy/concepts/stars-evolution/learn.id.md", "scope": "concept", "concept_id": "astronomy.stellar.stars-evolution", "status": "supplied"},
+    {"path": "astronomy/concepts/stars-evolution/derivation.md", "scope": "concept", "concept_id": "astronomy.stellar.stars-evolution", "status": "supplied"},
+    {"path": "astronomy/concepts/stars-evolution/examples.py", "scope": "concept", "concept_id": "astronomy.stellar.stars-evolution", "status": "supplied"},
+    {"path": "astronomy/concepts/stars-evolution/test_cases.json", "scope": "concept", "concept_id": "astronomy.stellar.stars-evolution", "status": "supplied"},
+    {"path": "astronomy/concepts/stars-evolution/references.bib", "scope": "concept", "concept_id": "astronomy.stellar.stars-evolution", "status": "supplied"},
+    {"path": "astronomy/concepts/stars-evolution/evidence.md", "scope": "concept", "concept_id": "astronomy.stellar.stars-evolution", "status": "supplied"},
+
+    {"path": "astronomy/concepts/galaxies/concept.json", "scope": "concept", "concept_id": "astronomy.extragalactic.galaxies", "status": "supplied"},
+    {"path": "astronomy/concepts/galaxies/theory.md", "scope": "concept", "concept_id": "astronomy.extragalactic.galaxies", "status": "supplied"},
+    {"path": "astronomy/concepts/galaxies/learn.id.md", "scope": "concept", "concept_id": "astronomy.extragalactic.galaxies", "status": "supplied"},
+    {"path": "astronomy/concepts/galaxies/derivation.md", "scope": "concept", "concept_id": "astronomy.extragalactic.galaxies", "status": "supplied"},
+    {"path": "astronomy/concepts/galaxies/examples.py", "scope": "concept", "concept_id": "astronomy.extragalactic.galaxies", "status": "supplied"},
+    {"path": "astronomy/concepts/galaxies/test_cases.json", "scope": "concept", "concept_id": "astronomy.extragalactic.galaxies", "status": "supplied"},
+    {"path": "astronomy/concepts/galaxies/references.bib", "scope": "concept", "concept_id": "astronomy.extragalactic.galaxies", "status": "supplied"},
+    {"path": "astronomy/concepts/galaxies/evidence.md", "scope": "concept", "concept_id": "astronomy.extragalactic.galaxies", "status": "supplied"},
+
+    {"path": "astronomy/concepts/expansion/concept.json", "scope": "concept", "concept_id": "astronomy.cosmology.expansion", "status": "supplied"},
+    {"path": "astronomy/concepts/expansion/theory.md", "scope": "concept", "concept_id": "astronomy.cosmology.expansion", "status": "supplied"},
+    {"path": "astronomy/concepts/expansion/learn.id.md", "scope": "concept", "concept_id": "astronomy.cosmology.expansion", "status": "supplied"},
+    {"path": "astronomy/concepts/expansion/derivation.md", "scope": "concept", "concept_id": "astronomy.cosmology.expansion", "status": "supplied"},
+    {"path": "astronomy/concepts/expansion/examples.py", "scope": "concept", "concept_id": "astronomy.cosmology.expansion", "status": "supplied"},
+    {"path": "astronomy/concepts/expansion/test_cases.json", "scope": "concept", "concept_id": "astronomy.cosmology.expansion", "status": "supplied"},
+    {"path": "astronomy/concepts/expansion/references.bib", "scope": "concept", "concept_id": "astronomy.cosmology.expansion", "status": "supplied"},
+    {"path": "astronomy/concepts/expansion/evidence.md", "scope": "concept", "concept_id": "astronomy.cosmology.expansion", "status": "supplied"}
+  ]
+}

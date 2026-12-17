@@ -1,0 +1,147 @@
+{
+  "schema_version": "1.1.0",
+  "id": "astronomy.cosmology.expansion",
+  "title": "Cosmology and Cosmic Expansion",
+  "domain": "astronomy",
+  "level": "beginner",
+  "version": "0.1.0",
+  "language": "en",
+  "license": "NOASSERTION",
+  "prerequisites": [
+    "astronomy.extragalactic.galaxies",
+    "math.functions.linear-functions"
+  ],
+  "learning_objectives": [
+    "Explain the Cosmological Principle, its scale of approximate validity (~100 Mpc), and how metric expansion differs from motion through space.",
+    "Relate cosmological redshift, the cosmic scale factor a(t), and the low-redshift Hubble-Lemaitre law, and quantify linear-approximation breakdown.",
+    "Summarize observational pillars of the Big Bang and Lambda-CDM models: cosmic expansion, CMB, primordial nucleosynthesis, and accelerated expansion.",
+    "Compare cosmological parameter determinations across probes (Planck CMB, DESI BAO, SH0ES, CCHP JWST, TDCOSMO) and articulate the Hubble tension."
+  ],
+  "assumptions": [
+    "Spacetime is approximated by the homogeneous, isotropic FLRW metric on scales above ~100 Mpc.",
+    "Linear Hubble-Lemaitre relation d ~= c z / H_0 applies only at low redshift (z << 1) in the Hubble flow where peculiar velocities are subdominant.",
+    "Inferred age, distances, and energy-density fractions depend on General Relativity and adopted cosmological models such as flat Lambda-CDM."
+  ],
+  "equations": [
+    {
+      "latex": "1 + z = \\frac{\\lambda_{\\mathrm{obs}}}{\\lambda_{\\mathrm{emit}}} = \\frac{a(t_0)}{a(t_{\\mathrm{emit}})}",
+      "symbols": [
+        {
+          "symbol": "z",
+          "meaning": "cosmological redshift",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "\\lambda_{\\mathrm{obs}}, \\lambda_{\\mathrm{emit}}",
+          "meaning": "observed and emitted photon wavelengths",
+          "unit": "m"
+        },
+        {
+          "symbol": "a(t)",
+          "meaning": "dimensionless cosmic scale factor",
+          "unit": "dimensionless"
+        }
+      ]
+    },
+    {
+      "latex": "v = H_0 d \\quad (z \\ll 1, \\; v \\approx cz)",
+      "symbols": [
+        {
+          "symbol": "v",
+          "meaning": "recession velocity in low-redshift Hubble flow",
+          "unit": "km s^-1"
+        },
+        {
+          "symbol": "H_0",
+          "meaning": "Hubble constant (present expansion rate)",
+          "unit": "km s^-1 Mpc^-1"
+        },
+        {
+          "symbol": "d",
+          "meaning": "proper distance (low-z limit)",
+          "unit": "Mpc"
+        }
+      ]
+    },
+    {
+      "latex": "t_H = \\frac{1}{H_0}",
+      "symbols": [
+        {
+          "symbol": "t_H",
+          "meaning": "characteristic Hubble time",
+          "unit": "s"
+        },
+        {
+          "symbol": "H_0",
+          "meaning": "Hubble constant in SI units",
+          "unit": "s^-1"
+        }
+      ]
+    },
+    {
+      "latex": "\\rho_{c,0} = \\frac{3 H_0^2}{8\\pi G}",
+      "symbols": [
+        {
+          "symbol": "\\rho_{c,0}",
+          "meaning": "present-day flat-universe critical density",
+          "unit": "kg m^-3"
+        },
+        {
+          "symbol": "H_0",
+          "meaning": "Hubble constant in SI units",
+          "unit": "s^-1"
+        },
+        {
+          "symbol": "G",
+          "meaning": "Newtonian constant of gravitation",
+          "unit": "m^3 kg^-1 s^-2"
+        }
+      ]
+    },
+    {
+      "latex": "H(z)^2 = H_0^2 \\left[\\Omega_{r,0}(1+z)^4 + \\Omega_{m,0}(1+z)^3 + \\Omega_{K,0}(1+z)^2 + \\Omega_{\\Lambda,0}\\right]",
+      "symbols": [
+        {
+          "symbol": "H(z)",
+          "meaning": "Hubble parameter at redshift z",
+          "unit": "s^-1"
+        },
+        {
+          "symbol": "\\Omega_{r,0}, \\Omega_{m,0}, \\Omega_{K,0}, \\Omega_{\\Lambda,0}",
+          "meaning": "present dimensionless density parameters",
+          "unit": "dimensionless"
+        }
+      ]
+    }
+  ],
+  "references": [
+    "iau2018resb4",
+    "hubble1929expansion",
+    "lemaitre1931expansion",
+    "penzias1965cmb",
+    "fixsen2009cmb",
+    "riess1998accel",
+    "perlmutter1999accel",
+    "davis2004expanding",
+    "gott2005map",
+    "fields2020bbn",
+    "scrimgeour2012homogeneity",
+    "planck2020params",
+    "riess2022shoes",
+    "freedman2025cchp",
+    "desi2025dr2",
+    "birrer2025tdcosmo",
+    "fraknoi2022astronomy2e"
+  ],
+  "validation": {
+    "level": "L0",
+    "limitations": [
+      "Preliminary scientific research draft (v0.1.0); independent human review and formal licensing verification deferred.",
+      "Hubble tension (~4.8-5 sigma) and DESI DR2 evolving-dark-energy hints remain unresolved."
+    ]
+  },
+  "evidence": [
+    "evidence.md",
+    "test_cases.json"
+  ]
+}

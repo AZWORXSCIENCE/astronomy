@@ -1,0 +1,104 @@
+{
+  "concept_id": "astronomy.extragalactic.galaxies",
+  "version": "0.1.0",
+  "tolerance_policy": {
+    "default_rel_tol": 1e-12,
+    "default_abs_tol": 1e-9,
+    "justification": "Closed-form float64 algebraic and arctan functions match 50-digit mpmath to <= 4.1e-16 relative error."
+  },
+  "special_float_tokens": {
+    "Infinity": "float('inf')"
+  },
+  "execution_status": {
+    "sandbox_verified": true,
+    "sandbox_environment": "Python 3.11.8 vs. 50-digit mpmath (2026-12-17)",
+    "sandbox_passed": 9,
+    "sandbox_failed": 0,
+    "repository_ci_executed": false
+  },
+  "test_cases": [
+    {
+      "id": "GA-01",
+      "category": "normal_observed",
+      "function": "spherical_enclosed_mass_kg",
+      "inputs": {"circular_speed_m_s": 229000.0, "radius_m": 2.5540153342004046e20},
+      "expected": 2.0067290673299585e41,
+      "rel_tol": 1e-12,
+      "abs_tol": 1e29,
+      "notes": "Milky Way spherical enclosed mass inside R0 = 8277 pc at vc = 229.0 km/s (~1.009e11 M_sun)."
+    },
+    {
+      "id": "GA-02",
+      "category": "normal_synthetic",
+      "function": "keplerian_circular_speed_m_s",
+      "inputs": {"enclosed_mass_kg": 1.1930459224188306e41, "radius_m": 6.171355162982734e20},
+      "expected": 113590.28043855178,
+      "rel_tol": 1e-12,
+      "abs_tol": 1e-6,
+      "notes": "Synthetic Keplerian circular speed at 20 kpc for 6e10 M_sun baryonic mass (~113.59 km/s)."
+    },
+    {
+      "id": "GA-03",
+      "category": "normal_observed",
+      "function": "galactic_orbital_period_myr",
+      "inputs": {"radius_kpc": 8.277, "circular_speed_km_s": 229.0},
+      "expected": 222.05671938235162,
+      "rel_tol": 1e-12,
+      "abs_tol": 1e-9,
+      "notes": "Observed Milky Way Galactic orbital period at solar circle (~222.06 Myr)."
+    },
+    {
+      "id": "GA-04",
+      "category": "normal_synthetic",
+      "function": "isothermal_halo_speed_m_s",
+      "inputs": {"radius_m": 6.171355162982734e20, "core_density_kg_m3": 1.0e-21, "core_radius_m": 1.5428387907456836e20},
+      "expected": 115529.7558805109,
+      "rel_tol": 1e-12,
+      "abs_tol": 1e-6,
+      "notes": "Synthetic pseudo-isothermal halo speed at r = 20 kpc (r_c = 5 kpc)."
+    },
+    {
+      "id": "GA-05",
+      "category": "normal_observed",
+      "function": "schwarzschild_shadow_diameter_uas",
+      "inputs": {"mass_solar": 4.297e6, "distance_pc": 8277.0},
+      "expected": 53.2536147725617,
+      "rel_tol": 1e-12,
+      "abs_tol": 1e-9,
+      "notes": "Sgr A* idealized Schwarzschild shadow angular diameter (~53.25 uas; EHT ring 51.8 +/- 2.3 uas)."
+    },
+    {
+      "id": "GA-06",
+      "category": "invalid_input",
+      "function": "keplerian_circular_speed_m_s",
+      "inputs": {"enclosed_mass_kg": 1.0e41, "radius_m": 0.0},
+      "expected_exception": "ValueError",
+      "notes": "Reject zero radius."
+    },
+    {
+      "id": "GA-07",
+      "category": "invalid_input",
+      "function": "spherical_enclosed_mass_kg",
+      "inputs": {"circular_speed_m_s": -220000.0, "radius_m": 1.0e20},
+      "expected_exception": "ValueError",
+      "notes": "Reject negative circular speed."
+    },
+    {
+      "id": "GA-08",
+      "category": "invalid_input",
+      "function": "galactic_orbital_period_myr",
+      "inputs": {"radius_kpc": "Infinity", "circular_speed_km_s": 229.0},
+      "special_float": true,
+      "expected_exception": "ValueError",
+      "notes": "Reject infinite galactocentric radius."
+    },
+    {
+      "id": "GA-09",
+      "category": "invalid_input",
+      "function": "schwarzschild_shadow_diameter_uas",
+      "inputs": {"mass_solar": false, "distance_pc": 8277.0},
+      "expected_exception": "TypeError",
+      "notes": "Reject boolean type."
+    }
+  ]
+}

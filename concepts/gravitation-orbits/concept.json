@@ -1,0 +1,203 @@
+{
+  "schema_version": "1.1.0",
+  "id": "astronomy.mechanics.gravitation-orbits",
+  "title": "Gravitation and Orbital Motion",
+  "domain": "astronomy",
+  "level": "beginner",
+  "version": "0.1.0",
+  "language": "en",
+  "license": "NOASSERTION",
+  "prerequisites": [
+    "astronomy.fundamentals.scales-distances",
+    "physics.mechanics.newtons-second-law",
+    "physics.mechanics.energy-conservation"
+  ],
+  "learning_objectives": [
+    "Formulate Newton's law of universal gravitation, gravitational field strength, and gravitational potential energy.",
+    "Analyze two-body barycentric motion and derive circular orbital velocity, escape velocity, and the Newtonian form of Kepler's third law.",
+    "Apply conservation of mechanical energy (vis-viva equation) and angular momentum (Kepler's second law) to circular and elliptical orbits.",
+    "Explain tidal forces conceptually and identify physical regimes requiring General Relativistic corrections."
+  ],
+  "assumptions": [
+    "Bodies are modeled as point masses or spherically symmetric mass distributions.",
+    "Two-body system is isolated from third-body perturbations, oblateness (J2), drag, and radiation pressure.",
+    "Weak-field non-relativistic regime (v << c and GM/(r c^2) << 1) for Newtonian equations."
+  ],
+  "equations": [
+    {
+      "latex": "F = G\\frac{m_1 m_2}{r^2}",
+      "symbols": [
+        {
+          "symbol": "F",
+          "meaning": "magnitude of gravitational force",
+          "unit": "N"
+        },
+        {
+          "symbol": "G",
+          "meaning": "Newtonian constant of gravitation",
+          "unit": "m^3 kg^-1 s^-2"
+        },
+        {
+          "symbol": "m_1, m_2",
+          "meaning": "masses of the two bodies",
+          "unit": "kg"
+        },
+        {
+          "symbol": "r",
+          "meaning": "center-to-center separation",
+          "unit": "m"
+        }
+      ]
+    },
+    {
+      "latex": "U(r) = -\\frac{G m_1 m_2}{r}",
+      "symbols": [
+        {
+          "symbol": "U",
+          "meaning": "gravitational potential energy (zero at infinity)",
+          "unit": "J"
+        },
+        {
+          "symbol": "G",
+          "meaning": "Newtonian constant of gravitation",
+          "unit": "m^3 kg^-1 s^-2"
+        },
+        {
+          "symbol": "m_1, m_2",
+          "meaning": "masses of the two bodies",
+          "unit": "kg"
+        },
+        {
+          "symbol": "r",
+          "meaning": "separation",
+          "unit": "m"
+        }
+      ]
+    },
+    {
+      "latex": "v_c = \\sqrt{\\frac{GM}{r}}",
+      "symbols": [
+        {
+          "symbol": "v_c",
+          "meaning": "circular orbital speed (m << M)",
+          "unit": "m s^-1"
+        },
+        {
+          "symbol": "GM",
+          "meaning": "standard gravitational parameter",
+          "unit": "m^3 s^-2"
+        },
+        {
+          "symbol": "r",
+          "meaning": "circular orbital radius",
+          "unit": "m"
+        }
+      ]
+    },
+    {
+      "latex": "T^2 = \\frac{4\\pi^2}{G(m_1 + m_2)} a^3",
+      "symbols": [
+        {
+          "symbol": "T",
+          "meaning": "orbital period",
+          "unit": "s"
+        },
+        {
+          "symbol": "a",
+          "meaning": "relative orbital semi-major axis",
+          "unit": "m"
+        },
+        {
+          "symbol": "G",
+          "meaning": "Newtonian constant of gravitation",
+          "unit": "m^3 kg^-1 s^-2"
+        },
+        {
+          "symbol": "m_1, m_2",
+          "meaning": "masses of orbiting bodies",
+          "unit": "kg"
+        }
+      ]
+    },
+    {
+      "latex": "v^2 = G(m_1 + m_2)\\left(\\frac{2}{r} - \\frac{1}{a}\\right)",
+      "symbols": [
+        {
+          "symbol": "v",
+          "meaning": "relative orbital speed (vis-viva)",
+          "unit": "m s^-1"
+        },
+        {
+          "symbol": "r",
+          "meaning": "instantaneous separation",
+          "unit": "m"
+        },
+        {
+          "symbol": "a",
+          "meaning": "semi-major axis",
+          "unit": "m"
+        }
+      ]
+    },
+    {
+      "latex": "v_{\\mathrm{esc}} = \\sqrt{\\frac{2GM}{r}}",
+      "symbols": [
+        {
+          "symbol": "v_{\\mathrm{esc}}",
+          "meaning": "parabolic escape speed (m << M)",
+          "unit": "m s^-1"
+        },
+        {
+          "symbol": "GM",
+          "meaning": "standard gravitational parameter",
+          "unit": "m^3 s^-2"
+        },
+        {
+          "symbol": "r",
+          "meaning": "initial radial distance",
+          "unit": "m"
+        }
+      ]
+    },
+    {
+      "latex": "\\Delta\\varpi_{\\mathrm{GR}} = \\frac{6\\pi GM}{a c^2 (1 - e^2)}",
+      "symbols": [
+        {
+          "symbol": "\\Delta\\varpi_{\\mathrm{GR}}",
+          "meaning": "first-order relativistic periapsis advance per orbit",
+          "unit": "rad"
+        },
+        {
+          "symbol": "e",
+          "meaning": "orbital eccentricity",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "c",
+          "meaning": "speed of light in vacuum",
+          "unit": "m s^-1"
+        }
+      ]
+    }
+  ],
+  "references": [
+    "mohr2025codata",
+    "iau2015resb3",
+    "prsa2016iau",
+    "will2014gr",
+    "jpl_ssd_phys_par",
+    "nasa_moon_factsheet",
+    "fraknoi2022astronomy2e"
+  ],
+  "validation": {
+    "level": "L0",
+    "limitations": [
+      "Preliminary scientific research draft (v0.1.0); independent human review and formal licensing verification deferred.",
+      "Idealized two-body Newtonian equations are NOT operational spacecraft navigation models."
+    ]
+  },
+  "evidence": [
+    "evidence.md",
+    "test_cases.json"
+  ]
+}
